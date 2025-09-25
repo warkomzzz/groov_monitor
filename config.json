@@ -3,42 +3,103 @@
     {
       "ip": "192.168.100.10",
       "api_key": "nBZoXwsRBgrRoe45LhiEp8DLu96SLHko",
-      "endpoints": ["vars/floats"]
+      "endpoints": [
+        "vars/floats"
+      ]
     },
     {
       "ip": "192.168.100.11",
       "api_key": "bie44GXYj2imJKnyUSxrMjafUiPjQBFM",
-      "endpoints": ["analogInputs", "digitalInputs"]
+      "endpoints": [
+        "analogInputs",
+        "digitalInputs"
+      ]
     },
     {
       "ip": "192.168.100.12",
       "api_key": "uWr2wd5hnL6JrHa9HHYwDCapQZvPsQKQ",
-      "endpoints": ["analogInputs", "digitalInputs"]
+      "endpoints": [
+        "analogInputs",
+        "digitalInputs"
+      ]
     },
     {
       "ip": "192.168.100.13",
       "api_key": "jvNhtG4NoBNgHKNNoJvYaUxaJ3FMGcmd",
-      "endpoints": ["analogInputs"]
+      "endpoints": [
+        "analogInputs"
+      ]
     },
     {
       "ip": "192.168.100.14",
       "api_key": "svKofyhEXmfZE9ethLFr423g4fFz2KgL",
-      "endpoints": ["analogInputs", "digitalInputs"]
+      "endpoints": [
+        "analogInputs",
+        "digitalInputs"
+      ]
     }
   ],
   "modbus_presses": [
-    { "ip": "192.168.100.101", "name": "PRENSA_1", "unit_id": 2,
-      "indices": {"3":"PRESION_ALIMENTACION","5":"PRESION_PROCESOS","7":"PRESION_HIDRAULICA"} },
-    { "ip": "192.168.100.102", "name": "PRENSA_2", "unit_id": 2,
-      "indices": {"3":"PRESION_ALIMENTACION","5":"PRESION_PROCESOS","7":"PRESION_HIDRAULICA"} },
-    { "ip": "192.168.100.103", "name": "PRENSA_3", "unit_id": 2,
-      "indices": {"3":"PRESION_ALIMENTACION","5":"PRESION_PROCESOS","7":"PRESION_HIDRAULICA"} },
-    { "ip": "192.168.100.104", "name": "PRENSA_4", "unit_id": 2,
-      "indices": {"3":"PRESION_ALIMENTACION","5":"PRESION_PROCESOS","7":"PRESION_HIDRAULICA"} },
-    { "ip": "192.168.100.105", "name": "PRENSA_5", "unit_id": 2,
-      "indices": {"3":"PRESION_ALIMENTACION","5":"PRESION_PROCESOS","7":"PRESION_HIDRAULICA"} },
-    { "ip": "192.168.100.106", "name": "PRENSA_6", "unit_id": 2,
-      "indices": {"3":"PRESION_ALIMENTACION","5":"PRESION_PROCESOS","7":"PRESION_HIDRAULICA"} }
+    {
+      "ip": "192.168.100.101",
+      "name": "PRENSA_H_1",
+      "unit_id": 2,
+      "indices": {
+        "3": "PRESION_ALIMENTACION",
+        "5": "PRESION_PROCESOS",
+        "7": "PRESION_HIDRAULICA"
+      }
+    },
+    {
+      "ip": "192.168.100.102",
+      "name": "PRENSA_H_2",
+      "unit_id": 2,
+      "indices": {
+        "3": "PRESION_ALIMENTACION",
+        "5": "PRESION_PROCESOS",
+        "7": "PRESION_HIDRAULICA"
+      }
+    },
+    {
+      "ip": "192.168.100.103",
+      "name": "PRENSA_H_3",
+      "unit_id": 2,
+      "indices": {
+        "3": "PRESION_ALIMENTACION",
+        "5": "PRESION_PROCESOS",
+        "7": "PRESION_HIDRAULICA"
+      }
+    },
+    {
+      "ip": "192.168.100.104",
+      "name": "PRENSA_H_4",
+      "unit_id": 2,
+      "indices": {
+        "3": "PRESION_ALIMENTACION",
+        "5": "PRESION_PROCESOS",
+        "7": "PRESION_HIDRAULICA"
+      }
+    },
+    {
+      "ip": "192.168.100.105",
+      "name": "PRENSA_H_5",
+      "unit_id": 2,
+      "indices": {
+        "3": "PRESION_ALIMENTACION",
+        "5": "PRESION_PROCESOS",
+        "7": "PRESION_HIDRAULICA"
+      }
+    },
+    {
+      "ip": "192.168.100.106",
+      "name": "PRENSA_H_6",
+      "unit_id": 2,
+      "indices": {
+        "3": "PRESION_ALIMENTACION",
+        "5": "PRESION_PROCESOS",
+        "7": "PRESION_HIDRAULICA"
+      }
+    }
   ],
   "modbus_devices": [
     {
@@ -51,6 +112,15 @@
         "400": "TEMPERATURA",
         "460": "TOTALIZADOR",
         "1540": "ALCALINIDAD_PH"
+      }
+    },
+    {
+      "ip": "192.168.100.204",
+      "name": "BASCULA_CAMIONES",
+      "unit_id": 2,
+      "dtype": "4:int",
+      "regs": {
+        "3": "PESO"
       }
     }
   ],
@@ -68,6 +138,19 @@
     "collection": "measurements",
     "ttl_days": 0
   },
+  "disabled_names": [
+    "MasterReadDelay",
+    "NIVEL_TOLVA_BAR",
+    "NIVEL_TOLVA_MPA",
+    "NIVEL_TOLVA_MPA_CORREGIDO",
+    "NO",
+    "RILES_PARSHALL_NIVEL",
+    "VARIADOR_K3",
+    "NO_FUNCIONA",
+    "N0_FUNCA"
+
+    
+  ],
   "sample_period_s": 10.0,
   "timezone": "America/Santiago"
 }

@@ -99,6 +99,7 @@ def main():
 
     cfg=load_cfg(args.config)
     devices=cfg["devices"]
+    disabled_names = set(cfg.get("disabled_names", []))
     if args.only_ip:
         devices=[d for d in devices if d.get("ip")==args.only_ip]
         if not devices:
@@ -150,7 +151,10 @@ def main():
                 fetched_by_ip.setdefault(dev["ip"],0)
                 fetched_by_ip[dev["ip"]]+=len(items)
                 for it in items:
-                    name=it.get("name",""); raw=it.get("value",None)
+                    name=it.get("name","")
+                    if name in disabled_names:
+                        continue
+                    raw=it.get("value",None)
                     doc={
                         "ts": ts_utc,                 # UTC naive para TTL/ordenamiento
                         "ts_local": ts_local_iso,     # Hora local ISO8601 (string)
@@ -198,6 +202,8 @@ def main():
                     continue
                 if i not in vals: continue
                 name = f"{press_name}_{label}"
+                if name in disabled_names:
+                    continue
                 val = float(vals[i])
                 doc = {
                     "ts": ts_utc,
@@ -239,6 +245,8 @@ def main():
                 else:
                     val = vals[reg]
                 name = f"{dev_name}_{label}"
+                if name in disabled_names:
+                    continue
                 doc = {
                     "ts": ts_utc,
                     "ts_local": ts_local_iso,
